@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VoltBazaar | B2B EV Component Marketplace</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0A2540; /* Deep Navy Blue */
+            --accent: #FF6B00;  /* Industrial Safety Orange */
+            --bg-light: #F7F9FC;
+            --text-dark: #1E2B3C;
+            --verified: #10B981; /* Trust Green */
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+        }
+
+        /* --- NAVIGATION --- */
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 2rem;
+            font-weight: 400;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            background: linear-gradient(rgba(10, 37, 64, 0.9), rgba(10, 37, 64, 0.9)), url('https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=80') center/cover;
+            color: white;
+            padding: 5rem 5%;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 2rem auto;
+            color: #D1D5DB;
+        }
+
+        .cta-btn {
+            background-color: var(--accent);
+            color: white;
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 4px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .cta-btn:hover {
+            background-color: #E65A00;
+        }
+
+        /* --- MARKETPLACE CATALOG --- */
+        .catalog {
+            padding: 4rem 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 3rem;
+            color: var(--primary);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+            border: 1px solid #E5E7EB;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+        }
+
+        .product-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-bottom: 1px solid #E5E7EB;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .verified-badge {
+            display: inline-block;
+            background-color: #DEF7EC;
+            color: var(--verified);
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 4px 8px;
+            border-radius: 4px;
+            margin-bottom: 0.5rem;
+            border: 1px solid #BFECE3;
+        }
+
+        .product-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin: 0 0 0.5rem 0;
+        }
+
+        .supplier {
+            font-size: 0.85rem;
+            color: #6B7280;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+
+        /* Dynamic Pricing Table */
+        .pricing-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+        }
+
+        .pricing-table th, .pricing-table td {
+            padding: 8px;
+            text-align: left;
+            border-bottom: 1px solid #E5E7EB;
+        }
+
+        .pricing-table th {
+            color: #6B7280;
+            font-weight: 400;
+        }
+
+        .pricing-table .highlight {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .add-btn {
+            width: 100%;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.8rem;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .add-btn:hover {
+            background-color: #1A365D;
+        }
+
+        /* --- TEAM SECTION --- */
+        .team-section {
+            background-color: white;
+            padding: 4rem 5%;
+        }
+
+        .founder-card {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--bg-light);
+            border-radius: 8px;
+            padding: 2rem;
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            border-left: 5px solid var(--accent);
+        }
+
+        .founder-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid white;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .founder-info h3 {
+            margin: 0 0 0.5rem 0;
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+
+        .founder-info h4 {
+            margin: 0 0 1rem 0;
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .founder-info p {
+            line-height: 1.6;
+            color: #4B5563;
+        }
+
+        /* --- CONTACT SECTION --- */
+        .contact-section {
+            background-color: var(--primary);
+            color: white;
+            padding: 4rem 5%;
+            text-align: center;
+        }
+
+        .contact-form {
+            max-width: 500px;
+            margin: 2rem auto 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .contact-form input, .contact-form textarea {
+            padding: 1rem;
+            border-radius: 4px;
+            border: none;
+            font-family: inherit;
+        }
+
+        .contact-form textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #051324;
+            color: #9CA3AF;
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Volt<span>Bazaar</span></div>
+        <nav>
+            <a href="#catalog">Categories</a>
+            <a href="#team">About Us</a>
+            <a href="#contact">Contact Support</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>The Wholesale Engine for EV Manufacturing</h1>
+        <p>Direct from verified Tier-1 factories to your retail shop. Zero hidden fees. Transparent wholesale volume pricing.</p>
+        <button class="cta-btn" onclick="document.getElementById('catalog').scrollIntoView({behavior: 'smooth'})">View Live Catalog</button>
+    </section>
+
+    <section id="catalog" class="catalog">
+        <h2 class="section-title">Verified Components</h2>
+        
+        <div class="grid">
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1617777938240-9a2ca34b7f58?auto=format&fit=crop&q=80" alt="PMSM Motor" class="product-img">
+                <div class="product-info">
+                    <span class="verified-badge">✓ ISO & BIS Certified Factory</span>
+                    <h3 class="product-title">3kW PMSM Traction Motor</h3>
+                    <div class="supplier">Mfg: Leadshine Electric Pvt Ltd</div>
+                    
+                    <table class="pricing-table">
+                        <tr>
+                            <th>Qty</th>
+                            <th>1 - 4 Units</th>
+                            <th>5 - 19 Units</th>
+                            <th>20+ Units</th>
+                        </tr>
+                        <tr>
+                            <td>Price</td>
+                            <td>₹24,500</td>
+                            <td>₹22,800</td>
+                            <td class="highlight">₹20,500</td>
+                        </tr>
+                    </table>
+                    <button class="add-btn" onclick="alert('Added to Procurement Cart')">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&q=80" alt="BMS Board" class="product-img">
+                <div class="product-info">
+                    <span class="verified-badge">✓ ISO & BIS Certified Factory</span>
+                    <h3 class="product-title">Industrial CAN-Bus BMS (72V)</h3>
+                    <div class="supplier">Mfg: Tiecheng Info Tech</div>
+                    
+                    <table class="pricing-table">
+                        <tr>
+                            <th>Qty</th>
+                            <th>1 - 9 Units</th>
+                            <th>10 - 49 Units</th>
+                            <th>50+ Units</th>
+                        </tr>
+                        <tr>
+                            <td>Price</td>
+                            <td>₹8,200</td>
+                            <td>₹7,500</td>
+                            <td class="highlight">₹6,800</td>
+                        </tr>
+                    </table>
+                    <button class="add-btn" onclick="alert('Added to Procurement Cart')">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1580983554868-232f050cebc4?auto=format&fit=crop&q=80" alt="Contactor" class="product-img">
+                <div class="product-info">
+                    <span class="verified-badge">✓ UL94-V0 Verified Supplier</span>
+                    <h3 class="product-title">Heavy-Duty DC Contactor (250A)</h3>
+                    <div class="supplier">Mfg: Amphenol Industrial</div>
+                    
+                    <table class="pricing-table">
+                        <tr>
+                            <th>Qty</th>
+                            <th>1 - 19 Units</th>
+                            <th>20 - 99 Units</th>
+                            <th>100+ Units</th>
+                        </tr>
+                        <tr>
+                            <td>Price</td>
+                            <td>₹4,800</td>
+                            <td>₹4,200</td>
+                            <td class="highlight">₹3,750</td>
+                        </tr>
+                    </table>
+                    <button class="add-btn" onclick="alert('Added to Procurement Cart')">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="team" class="team-section">
+        <h2 class="section-title">Leadership</h2>
+        <div class="founder-card">
+            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&q=80" alt="Subeer Ramchandani" class="founder-img">
+            <div class="founder-info">
+                <h3>Subeer Ramchandani</h3>
+                <h4>Founder & CEO, VoltBazaar (AuraVolt Core)</h4>
+                <p>An automotive visionary focused on accelerating India's electric mobility transition. With deep expertise in high-voltage industrial components and B2B marketplace architecture, Subeer is building the foundational digital supply chain connecting Tier-1 manufacturers directly to regional EV assemblers across the Chhatrapati Sambhajinagar industrial corridor.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+        <h2>Become a Verified Retail Partner</h2>
+        <p>Get access to direct factory pricing and flexible NBFC credit lines.</p>
+        <form class="contact-form" onsubmit="event.preventDefault(); alert('Inquiry Sent! Our team will contact you within 24 hours.');">
+            <input type="text" placeholder="Your Name or Business Name" required>
+            <input type="text" placeholder="GSTIN (Optional)" >
+            <input type="tel" placeholder="Mobile Number" required>
+            <textarea placeholder="Tell us what components you currently source..." required></textarea>
+            <button type="submit" class="cta-btn">Request Wholesale Access</button>
+        </form>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 VoltBazaar (AuraVolt Core). All Rights Reserved.</p>
+        <p>Headquarters: AURIC Smart City, Chhatrapati Sambhajinagar, Maharashtra, India</p>
+    </footer>
+
+</body>
+</html>
